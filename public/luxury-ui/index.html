@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Grand Hann - Operational System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo-icon">H</div>
+                    <div class="logo-text">
+                        <span class="hotel-name">HOTEL</span>
+                        <span class="grand-hann">GRAND HANN</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-item">
+                    <i data-lucide="home"></i>
+                    <span>Utama</span>
+                </div>
+
+                <div class="nav-group">
+                    <div class="nav-item has-submenu" data-target="data-master">
+                        <i data-lucide="grid"></i>
+                        <span>Data Master</span>
+                        <i data-lucide="chevron-down" class="chevron"></i>
+                    </div>
+                    <ul class="submenu" id="data-master">
+                        <li>Data Kamar</li>
+                        <li>Tipe Kamar</li>
+                        <li>Data Tamu</li>
+                        <li>Fasilitas Kamar</li>
+                        <li>Karyawan</li>
+                    </ul>
+                </div>
+
+                <div class="nav-group active">
+                    <div class="nav-item has-submenu" data-target="transaksi">
+                        <i data-lucide="arrow-right-left"></i>
+                        <span>Transaksi</span>
+                        <i data-lucide="chevron-down" class="chevron"></i>
+                    </div>
+                    <ul class="submenu show" id="transaksi">
+                        <li class="active">Reservasi/Booking</li>
+                        <li>Check-In</li>
+                        <li>Check-Out</li>
+                        <li>Layanan Kamar</li>
+                        <li>Pembayaran</li>
+                        <li>Housekeeping</li>
+                    </ul>
+                </div>
+
+                <div class="nav-group">
+                    <div class="nav-item has-submenu" data-target="pembelian">
+                        <i data-lucide="shopping-basket"></i>
+                        <span>Pembelian Stok</span>
+                        <i data-lucide="chevron-down" class="chevron"></i>
+                    </div>
+                    <ul class="submenu" id="pembelian">
+                        <li>Laporan Kamar</li>
+                        <li>per hari</li>
+                        <li>per minggu</li>
+                        <li>per bulan</li>
+                        <li>per tahun</li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <h1>Hotel Grand Hann</h1>
+                    <p>Operational System</p>
+                </div>
+                <div class="header-right">
+                    <div class="header-icon">
+                        <i data-lucide="message-square"></i>
+                        <span class="badge">1</span>
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User">
+                        <div class="user-info">
+                            <span class="user-name">User Name</span>
+                            <span class="user-role">Hotel Grand Hann <i data-lucide="chevron-down"></i></span>
+                        </div>
+                    </div>
+                    <div class="header-icon">
+                        <i data-lucide="bell"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Navigation Tabs -->
+            <nav class="tabs-bar">
+                <div class="tab active">Utama</div>
+                <div class="tab">Data Master</div>
+                <div class="tab">Transaksi</div>
+                <div class="tab">Report/Laporan</div>
+            </nav>
+
+            <div class="content-body">
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <div class="action-card">
+                        <div class="action-icon blue">
+                            <i data-lucide="user-check"></i>
+                        </div>
+                        <span>Register</span>
+                    </div>
+                    <div class="action-card">
+                        <div class="action-icon cyan">
+                            <i data-lucide="log-in"></i>
+                        </div>
+                        <span>Login</span>
+                    </div>
+                    <div class="action-card">
+                        <div class="action-icon grey">
+                            <i data-lucide="log-out"></i>
+                        </div>
+                        <span>Logout</span>
+                    </div>
+                    <div class="action-card">
+                        <div class="action-icon red">
+                            <i data-lucide="x"></i>
+                        </div>
+                        <span>Close</span>
+                    </div>
+                </div>
+
+                <!-- Main Data Section -->
+                <div class="main-grid">
+                    <div class="table-section card">
+                        <div class="table-header">
+                            <h2>Reservasi/Booking</h2>
+                            <span class="breadcrumb">ReservasiBooking</span>
+                        </div>
+
+                        <div class="table-controls">
+                            <button class="btn btn-primary"><i data-lucide="plus"></i> Add Booking</button>
+                            <div class="search-box">
+                                <input type="text" placeholder="Search">
+                            </div>
+                        </div>
+
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox"></th>
+                                    <th>Root name</th>
+                                    <th>Type</th>
+                                    <th>Booking</th>
+                                    <th>Report date <i data-lucide="arrow-down" class="small-icon"></i></th>
+                                    <th>Price</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><input type="checkbox"></td>
+                                    <td>Grand Baskinu</td>
+                                    <td>Kamar</td>
+                                    <td>Booking</td>
+                                    <td>25 May, 2022</td>
+                                    <td>30.000.000</td>
+                                    <td class="actions">
+                                        <i data-lucide="edit-3"></i>
+                                        <i data-lucide="trash-2"></i>
+                                        <i data-lucide="more-horizontal"></i>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox"></td>
+                                    <td>Grand Hanna</td>
+                                    <td>Kamar</td>
+                                    <td>Booking</td>
+                                    <td>24 May, 2022</td>
+                                    <td>8.500.000</td>
+                                    <td class="actions">
+                                        <i data-lucide="edit-3"></i>
+                                        <i data-lucide="trash-2"></i>
+                                        <i data-lucide="more-horizontal"></i>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox"></td>
+                                    <td>Grand Hann</td>
+                                    <td>Kamar</td>
+                                    <td>Booking</td>
+                                    <td>21 May, 2022</td>
+                                    <td>13.000.000</td>
+                                    <td class="actions">
+                                        <i data-lucide="edit-3"></i>
+                                        <i data-lucide="trash-2"></i>
+                                        <i data-lucide="more-horizontal"></i>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox"></td>
+                                    <td>Grand Hanne</td>
+                                    <td>Kamar</td>
+                                    <td>Booking</td>
+                                    <td>19 May, 2022</td>
+                                    <td>14.000.000</td>
+                                    <td class="actions">
+                                        <i data-lucide="edit-3"></i>
+                                        <i data-lucide="trash-2"></i>
+                                        <i data-lucide="more-horizontal"></i>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="pagination">
+                            <button class="page-btn"><i data-lucide="chevrons-left"></i></button>
+                            <button class="page-btn"><i data-lucide="chevron-left"></i></button>
+                            <button class="page-btn active">1</button>
+                            <button class="page-btn"><i data-lucide="chevron-right"></i></button>
+                            <button class="page-btn"><i data-lucide="chevrons-right"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="stats-section">
+                        <div class="stat-card">
+                            <span class="stat-label">Occupancy Rate</span>
+                            <span class="stat-value">80%</span>
+                            <div class="progress-bar"><div class="progress" style="width: 80%;"></div></div>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Total Today's Check-ins</span>
+                            <span class="stat-value">3</span>
+                        </div>
+                        <div class="stat-card orange">
+                            <span class="stat-label">Pending Cleanings</span>
+                            <span class="stat-value">0</span>
+                        </div>
+
+                        <!-- Floating Report Overlay -->
+                        <div class="report-overlay card">
+                            <div class="report-header">
+                                <i data-lucide="file-text"></i>
+                                <span>Report/Laporan</span>
+                            </div>
+                            <ul class="report-list">
+                                <li class="has-sub">
+                                    <i data-lucide="chevron-down"></i> Laporan Kamar
+                                    <ul>
+                                        <li>per hari</li>
+                                        <li>per minggu</li>
+                                        <li>per bulan</li>
+                                        <li>per tahun</li>
+                                    </ul>
+                                </li>
+                                <li class="has-sub">
+                                    <i data-lucide="chevron-down"></i> Laporan Keuangan
+                                    <ul>
+                                        <li>per hari</li>
+                                        <li>per minggu</li>
+                                        <li>per bulan</li>
+                                        <li>per tahun</li>
+                                    </ul>
+                                </li>
+                                <li><i data-lucide="chevron-right"></i> Laporan Tagihan Tamu</li>
+                                <li><i data-lucide="chevron-right"></i> Laporan Kebersihan Kamar</li>
+                                <li><i data-lucide="chevron-right"></i> Laporan Stok Barang</li>
+                                <li><i data-lucide="chevron-right"></i> Laporan Data Tamu</li>
+                                <li><i data-lucide="chevron-right"></i> Laporan Pesanan Batal</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <span>Copyright © Hotel Grand Hann. All rights reserved.</span>
+                <span>System info position: 112.2071 20:26</span>
+            </footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
